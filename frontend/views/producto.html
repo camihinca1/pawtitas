@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle del producto | Pawtitas</title>
+    <link rel="stylesheet" href="../css/estilos.css" />
+  </head>
+
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="barraSuperior">Todo lo que tu mejor amigo necesita</div>
+
+      <!-- Menu de navegacion -->
+      <nav class="navegacion contenedor">
+        <a href="index.html" class="logo">Pawtitas 🐾</a>
+
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#mascotas">Mascotas</a></li>
+          <li><a href="index.html#catalogo">Productos</a></li>
+        </ul>
+
+        <!-- Acceso a la cuenta y al carrito -->
+        <div class="accionesUsuario">
+          <a href="login.html" id="enlaceCuenta">Mi cuenta</a>
+          <a href="carrito.html">
+            Carrito (<span id="cantidadCarrito">0</span>)
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenido principal del producto -->
+    <main class="contenedor paginaDetalle">
+      <a href="index.html#catalogo" class="enlaceVolver">
+        ← Volver al catálogo
+      </a>
+
+      <!-- Mensajes de carga o error -->
+      <p id="mensajeDetalle" role="status"></p>
+
+      <!-- Aqui cargamos los datos del producto desde JS -->
+      <section id="detalleProducto" class="detalleProducto"></section>
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer class="piePagina">
+      <div class="contenidoFooter contenedor">
+        <section>
+          <h2>Pawtitas 🐾</h2>
+          <p>Pequeñas huellas, grandes amores.</p>
+        </section>
+
+        <!-- Enlaces de la tienda -->
+        <section>
+          <h3>Explora</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#catalogo">Productos</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+          </ul>
+        </section>
+
+        <!-- Enlaces de la cuenta -->
+        <section>
+          <h3>Mi cuenta</h3>
+          <ul>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="registro.html">Registrarse</a></li>
+            <li><a href="misPedidos.html">Mis pedidos</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="derechos">© 2026 Pawtitas</p>
+    </footer>
+
+    <!-- Conectamos la API, el carrito y los detalles -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/gestionCarrito.js" defer></script>
+    <script src="../js/producto.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+  </body>
+</html>

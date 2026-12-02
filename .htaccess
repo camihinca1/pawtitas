@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Protegemos los archivos privados
+<FilesMatch "(^\.|^Dockerfile$|\.sql$)">
+    Require all denied
+</FilesMatch>
+
+# Protegemos las carpetas internas
+RewriteEngine On
+RewriteRule ^backend/(config|dao|models|controllers)(/|$) - [F,L]
+RewriteRule ^database(/|$) - [F,L]

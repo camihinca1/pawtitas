@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Pawtitas</title>
+    <link rel="stylesheet" href="../css/estilos.css" />
+  </head>
+
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="barraSuperior">Todo lo que tu mejor amigo necesita</div>
+
+      <nav class="navegacion contenedor">
+        <a href="index.html" class="logo">Pawtitas 🐾</a>
+
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#mascotas">Mascotas</a></li>
+          <li><a href="index.html#catalogo">Productos</a></li>
+        </ul>
+
+        <div class="accionesUsuario">
+          <a href="carrito.html">
+            Carrito (<span id="cantidadCarrito">0</span>)
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenido del inicio de sesion -->
+    <main class="contenedor paginaAcceso">
+      <div class="tarjetaAcceso">
+        <!-- Ilustracion de bienvenida -->
+        <div class="bienvenidaAcceso">
+          <img
+            src="../img/ilustraciones/perros.png"
+            alt="Ilustración de un perro"
+          />
+
+          <h2>¡Bienvenido a Pawtitas!</h2>
+
+          <p>Pequeñas huellas, grandes amores.</p>
+        </div>
+
+        <!-- Formulario de inicio de sesion -->
+        <div class="contenidoAcceso">
+          <h1>Iniciar sesión</h1>
+
+          <p>Ingresa a tu cuenta Pawtitas.</p>
+
+          <form id="formularioLogin" class="formularioAcceso">
+            <div class="campoFormulario">
+              <label for="correo">Correo electrónico</label>
+
+              <input
+                type="email"
+                id="correo"
+                placeholder="correo@ejemplo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="campoFormulario">
+              <label for="clave">Contraseña</label>
+
+              <input
+                type="password"
+                id="clave"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <!-- Opcion para visualizar la contraseña -->
+            <label class="mostrarClave">
+              <input type="checkbox" id="mostrarClave" />
+              Mostrar contraseña
+            </label>
+
+            <!-- Mensajes de la autenticacion -->
+            <p id="mensajeLogin" role="status"></p>
+
+            <button type="submit" id="botonLogin" class="botonPrincipal">
+              Iniciar sesión
+            </button>
+          </form>
+
+          <!-- Enlace para crear una cuenta -->
+          <p class="enlaceAcceso">
+            ¿No tienes cuenta?
+            <a href="registro.html">Regístrate</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer class="piePagina">
+      <p class="derechos">© 2026 Pawtitas</p>
+    </footer>
+
+    <script src="../js/api.js" defer></script>
+    <script src="../js/gestionCarrito.js" defer></script>
+    <script src="../js/login.js" defer></script>
+  </body>
+</html>

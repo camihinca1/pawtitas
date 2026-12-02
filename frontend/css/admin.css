@@ -1,0 +1,992 @@
+/* Estructura del panel */
+.paginaAdmin {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  background: #faf5eb;
+  color: #513c31;
+}
+
+.seccionAdmin[hidden] {
+  display: none;
+}
+
+/* Menu lateral */
+.menuAdmin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: #765746;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.logoAdmin {
+  font-family: "Fredoka", sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.subtituloAdmin {
+  color: #e9d6c6;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #947563;
+}
+
+.navegacionAdmin,
+.accionesAdmin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcionAdmin,
+.accionesAdmin button,
+.accionesAdmin a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.opcionAdmin span {
+  font-size: 19px;
+}
+
+.opcionAdmin:hover,
+.opcionAdmin.activa,
+.accionesAdmin button:hover,
+.accionesAdmin a:hover {
+  background: #947563;
+}
+
+.opcionAdmin.activa {
+  font-weight: bold;
+}
+
+.accionesAdmin {
+  margin-top: auto;
+  border-top: 1px solid #947563;
+  padding-top: 20px;
+}
+
+/* Contenido principal */
+.contenidoAdmin {
+  padding: 30px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezadoAdmin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.encabezadoAdmin h1 {
+  font-size: 27px;
+  margin: 0 0 5px;
+}
+
+.encabezadoAdmin p {
+  color: #765746;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Perfil del administrador */
+.perfilAdmin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e9d6c6;
+  border-radius: 16px;
+  padding: 10px 16px;
+}
+
+.avatarAdmin {
+  display: grid;
+  place-items: center;
+  background: #e9d6c6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.perfilAdmin strong,
+.perfilAdmin small {
+  display: block;
+}
+
+.perfilAdmin small {
+  font-size: 12px;
+  color: #765746;
+}
+
+/* Banner de bienvenida */
+.bannerAdmin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(120deg, #e9d6c6, #f2e6da);
+  border-radius: 24px;
+  padding: 25px 30px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.textoBannerAdmin {
+  flex: 1;
+}
+
+.etiquetaAdmin {
+  display: inline-block;
+  background: #faf5eb;
+  color: #765746;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.bannerAdmin h2 {
+  font-size: 32px;
+  margin: 0 0 10px;
+  color: #765746;
+}
+
+.bannerAdmin p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 470px;
+  margin: 0;
+}
+
+.imagenesBannerAdmin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35%;
+}
+
+.imagenesBannerAdmin img {
+  width: 50%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.tituloSeccionAdmin {
+  font-size: 23px;
+  margin: 0 0 18px;
+}
+
+/* Tarjetas de estadisticas */
+.gridEstadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tarjetaEstadistica {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 20px 16px;
+  border-radius: 18px;
+  border: 1px solid #e9d6c6;
+  box-shadow: 0 4px 12px rgba(118, 87, 70, 0.05);
+  transition: transform 0.3s;
+}
+
+.tarjetaEstadistica:hover {
+  transform: translateY(-4px);
+}
+
+.iconoEstadistica {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 23px;
+}
+
+.iconoTerracota {
+  background: #f4e5d8;
+}
+
+.iconoVerde {
+  background: #dce6d5;
+}
+
+.iconoRosado {
+  background: #f5e2e3;
+}
+
+.iconoBeige {
+  background: #e9d6c6;
+}
+
+.tarjetaEstadistica p {
+  color: #765746;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.tarjetaEstadistica h3 {
+  font-size: 28px;
+  color: #513c31;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Ventas y alertas */
+.gridResumenAdmin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tarjetaVentas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #e5ebdd;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #cfdac6;
+}
+
+.tarjetaVentas p {
+  color: #526648;
+  font-weight: bold;
+  margin: 0;
+}
+
+.tarjetaVentas h3 {
+  color: #526648;
+  font-size: 32px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tarjetaVentas small {
+  color: #526648;
+  font-size: 12px;
+}
+
+.panelAdmin {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #e9d6c6;
+  box-shadow: 0 4px 12px rgba(118, 87, 70, 0.05);
+}
+
+.encabezadoAlertas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9d6c6;
+}
+
+.encabezadoAlertas h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.contadorAlertas {
+  background: #f4e5d8;
+  color: #93552f;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.contadorAlertas.sinPendientes {
+  background: #e5ebdd;
+  color: #526648;
+}
+
+#listaAlertas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Estado del inventario */
+.sinAlertas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f0f5ec;
+  color: #526648;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.sinAlertas span {
+  font-size: 28px;
+}
+
+.sinAlertas strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.sinAlertas p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.alertaStock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff0df;
+  color: #93552f;
+  font-size: 13px;
+}
+
+.alertaAgotado {
+  background: #fce4e4;
+  color: #a63d40;
+}
+
+.infoAlerta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.estadoAlerta {
+  font-weight: bold;
+}
+
+#mensajeAdmin:empty {
+  display: none;
+}
+
+.pieAdmin {
+  margin-top: auto;
+  padding-top: 35px;
+  text-align: center;
+  color: #765746;
+  font-size: 12px;
+}
+
+/* Adaptacion a pantallas pequenas */
+@media (max-width: 1250px) {
+  .gridEstadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .gridResumenAdmin {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .paginaAdmin {
+    grid-template-columns: 1fr;
+  }
+
+  .menuAdmin {
+    position: static;
+    height: auto;
+    padding: 20px;
+  }
+
+  .navegacionAdmin,
+  .accionesAdmin {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .contenidoAdmin {
+    padding: 20px;
+  }
+
+  .bannerAdmin {
+    padding: 22px;
+  }
+
+  .imagenesBannerAdmin img {
+    height: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gridEstadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .bannerAdmin {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .imagenesBannerAdmin {
+    width: 80%;
+  }
+
+  .bannerAdmin h2 {
+    font-size: 27px;
+  }
+
+  .encabezadoAdmin h1 {
+    font-size: 24px;
+  }
+
+  .perfilAdmin {
+    width: 100%;
+  }
+
+  .panelAdmin {
+    padding: 18px;
+  }
+}
+/* Encabezado del inventario */
+.encabezadoProductos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.encabezadoProductos h2 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+.encabezadoProductos p {
+  color: #765746;
+  margin: 0;
+}
+
+.botonNuevoProducto {
+  background: #765746;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonNuevoProducto:hover {
+  background: #513c31;
+}
+
+/* Filtros de productos */
+.filtrosAdmin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filtrosAdmin input,
+.filtrosAdmin select {
+  padding: 12px 15px;
+  border: 1px solid #e9d6c6;
+  border-radius: 10px;
+  background: #faf5eb;
+  color: #513c31;
+  font-family: inherit;
+  font-size: 14px;
+  min-width: 0;
+}
+
+.filtrosAdmin input {
+  flex: 1;
+}
+
+#cantidadProductosAdmin {
+  color: #765746;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Tabla del inventario */
+.contenedorTabla {
+  overflow-x: auto;
+}
+
+.tablaAdmin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 850px;
+}
+
+.tablaAdmin th {
+  background: #f2e6da;
+  color: #765746;
+  padding: 15px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tablaAdmin td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e9d6c6;
+  vertical-align: middle;
+}
+
+.tablaAdmin tbody tr:hover {
+  background: #fcf8f3;
+}
+
+.productoTabla {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+}
+
+.productoTabla img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid #e9d6c6;
+  background: white;
+}
+
+/* Estados del inventario */
+.estadoProducto {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.estadoDisponible {
+  background: #e5ebdd;
+  color: #526648;
+}
+
+.estadoStockBajo {
+  background: #fff0df;
+  color: #93552f;
+}
+
+.estadoAgotado {
+  background: #fce4e4;
+  color: #a63d40;
+}
+
+/* Botones de acciones */
+.accionesProducto {
+  display: flex;
+  gap: 8px;
+}
+
+.botonEditar,
+.botonEliminar {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonEditar {
+  background: #f4e5d8;
+  color: #765746;
+}
+
+.botonEliminar {
+  background: #fce4e4;
+  color: #a63d40;
+}
+
+.botonEditar:hover,
+.botonEliminar:hover {
+  filter: brightness(0.95);
+}
+
+.tablaVacia {
+  text-align: center;
+  color: #765746;
+}
+
+@media (max-width: 480px) {
+  .filtrosAdmin {
+    flex-direction: column;
+  }
+
+  .botonNuevoProducto {
+    width: 100%;
+  }
+}
+
+/* Ventana del formulario */
+.modalProducto {
+  width: min(700px, 92%);
+  max-height: 90vh;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #e9d6c6;
+  border-radius: 24px;
+  background: white;
+  color: #513c31;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.modalProducto::backdrop {
+  background: rgba(51, 38, 30, 0.55);
+}
+
+.encabezadoModal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e9d6c6;
+}
+
+.encabezadoModal h2 {
+  font-size: 26px;
+  margin: 0;
+}
+
+.cerrarModal {
+  background: #f2e6da;
+  color: #765746;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Campos del formulario */
+.formularioProducto {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formularioProducto .campoFormulario {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.formularioProducto label,
+.campoMascotasAdmin legend {
+  font-size: 14px;
+  font-weight: bold;
+  color: #765746;
+}
+
+.formularioProducto input:not([type="checkbox"]),
+.formularioProducto select,
+.formularioProducto textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e9d6c6;
+  border-radius: 10px;
+  background: #faf5eb;
+  color: #513c31;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.formularioProducto textarea {
+  resize: vertical;
+}
+
+.formularioProducto input:focus,
+.formularioProducto select:focus,
+.formularioProducto textarea:focus {
+  outline: 2px solid #cbad99;
+}
+
+.formularioProducto .filaFormulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.filaInventarioAdmin {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* Seleccion de mascotas */
+.campoMascotasAdmin {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.opcionesMascotasAdmin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.opcionesMascotasAdmin label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: #faf5eb;
+  border: 1px solid #e9d6c6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.opcionesMascotasAdmin input {
+  accent-color: #765746;
+}
+
+/* Vista previa de la imagen */
+.vistaPreviaProducto {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  background: #faf5eb;
+  border-radius: 14px;
+}
+
+.vistaPreviaProducto img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid #e9d6c6;
+  border-radius: 12px;
+}
+
+.vistaPreviaProducto p {
+  font-size: 13px;
+  color: #765746;
+}
+
+/* Botones del formulario */
+.accionesFormularioProducto {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #e9d6c6;
+}
+
+.botonCancelarProducto {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #f2e6da;
+  color: #765746;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonCancelarProducto:hover {
+  background: #e9d6c6;
+}
+
+#guardarProducto:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#mensajeFormularioProducto:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .modalProducto {
+    padding: 20px;
+  }
+
+  .formularioProducto .filaFormulario,
+  .filaInventarioAdmin {
+    grid-template-columns: 1fr;
+  }
+
+  .accionesFormularioProducto button {
+    width: 100%;
+  }
+}
+/* Listado de pedidos */
+.filtrosPedidosAdmin {
+  margin-bottom: 25px;
+}
+
+.filtrosPedidosAdmin .filtrosAdmin {
+  margin-bottom: 10px;
+}
+
+#cantidadPedidosAdmin {
+  font-size: 13px;
+  color: #765746;
+}
+
+.gridPedidosAdmin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.tarjetaPedidoAdmin {
+  background: white;
+  border: 1px solid #e9d6c6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(118, 87, 70, 0.05);
+}
+
+/* Informacion del pedido */
+.encabezadoPedidoAdmin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #f2e6da;
+  padding: 20px;
+}
+
+.encabezadoPedidoAdmin h3 {
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+
+.encabezadoPedidoAdmin p {
+  color: #765746;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.totalPedidoAdmin {
+  background: #e5ebdd;
+  color: #526648;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Productos comprados */
+.detallesPedidoAdmin {
+  padding: 20px;
+}
+
+.detalleProductoAdmin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e9d6c6;
+}
+
+.detalleProductoAdmin:last-child {
+  border-bottom: none;
+}
+
+.detalleProductoAdmin h4 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.detalleProductoAdmin p {
+  font-size: 13px;
+  color: #765746;
+  margin: 0;
+}
+
+.detalleProductoAdmin strong {
+  color: #765746;
+  white-space: nowrap;
+}
+
+.pedidosVaciosAdmin {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid #e9d6c6;
+  color: #765746;
+}
+
+@media (max-width: 1100px) {
+  .gridPedidosAdmin {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .detalleProductoAdmin {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | Pawtitas</title>
+    <link rel="stylesheet" href="../css/estilos.css" />
+  </head>
+
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="barraSuperior">Todo lo que tu mejor amigo necesita</div>
+
+      <nav class="navegacion contenedor">
+        <a href="index.html" class="logo">Pawtitas 🐾</a>
+
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#mascotas">Mascotas</a></li>
+          <li><a href="index.html#catalogo">Productos</a></li>
+        </ul>
+
+        <div class="accionesUsuario">
+          <a href="login.html">Mi cuenta</a>
+          <a href="carrito.html">
+            Carrito (<span id="cantidadCarrito">0</span>)
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenido principal del registro -->
+    <main class="contenedor paginaAcceso">
+      <div class="tarjetaAcceso tarjetaRegistro">
+        <!-- Ilustracion de bienvenida -->
+        <div class="bienvenidaAcceso bienvenidaRegistro">
+          <img
+            src="../img/ilustraciones/gatos.png"
+            alt="Ilustración de un gato"
+          />
+
+          <h2>¡Únete a nuestra familia!</h2>
+
+          <p>Pequeñas huellas, grandes amores.</p>
+        </div>
+
+        <!-- Formulario de registro del cliente -->
+        <div class="contenidoAcceso">
+          <h1>Crear cuenta</h1>
+
+          <p>Comienza tu aventura en Pawtitas.</p>
+
+          <form id="formularioRegistro" class="formularioAcceso">
+            <!-- Datos personales -->
+            <h3>Datos personales</h3>
+
+            <div class="filaFormulario">
+              <div class="campoFormulario">
+                <label for="nombre">Nombre</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  maxlength="50"
+                  autocomplete="given-name"
+                  required
+                />
+              </div>
+
+              <div class="campoFormulario">
+                <label for="apellido">Apellido</label>
+                <input
+                  type="text"
+                  id="apellido"
+                  maxlength="50"
+                  autocomplete="family-name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="campoFormulario">
+              <label for="correo">Correo electrónico</label>
+              <input
+                type="email"
+                id="correo"
+                maxlength="150"
+                autocomplete="email"
+                placeholder="correo@ejemplo.com"
+                required
+              />
+            </div>
+
+            <div class="campoFormulario">
+              <label for="telefono">Teléfono</label>
+              <input
+                type="tel"
+                id="telefono"
+                maxlength="20"
+                autocomplete="tel"
+                placeholder="3001234567"
+                required
+              />
+            </div>
+
+            <!-- Datos de la direccion -->
+            <h3>Dirección</h3>
+
+            <div class="campoFormulario">
+              <label for="ciudad">Ciudad</label>
+              <input
+                type="text"
+                id="ciudad"
+                maxlength="80"
+                placeholder="Medellín"
+                required
+              />
+            </div>
+
+            <div class="filaFormulario">
+              <div class="campoFormulario">
+                <label for="via">Vía</label>
+                <input
+                  type="text"
+                  id="via"
+                  maxlength="100"
+                  placeholder="Calle 50"
+                  required
+                />
+              </div>
+
+              <div class="campoFormulario">
+                <label for="numero">Número</label>
+                <input
+                  type="text"
+                  id="numero"
+                  maxlength="30"
+                  placeholder="45-20"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Datos de acceso a la cuenta -->
+            <h3>Seguridad</h3>
+
+            <div class="filaFormulario">
+              <div class="campoFormulario">
+                <label for="clave">Contraseña</label>
+                <input
+                  type="password"
+                  id="clave"
+                  minlength="8"
+                  maxlength="72"
+                  autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"
+                  required
+                />
+              </div>
+
+              <div class="campoFormulario">
+                <label for="confirmarClave"> Confirmar contraseña </label>
+                <input
+                  type="password"
+                  id="confirmarClave"
+                  minlength="8"
+                  maxlength="72"
+                  autocomplete="new-password"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Opcion para visualizar las contraseñas -->
+            <label class="mostrarClave">
+              <input type="checkbox" id="mostrarClave" />
+              Mostrar contraseñas
+            </label>
+
+            <!-- Mensajes del registro -->
+            <p id="mensajeRegistro" role="status"></p>
+
+            <button type="submit" id="botonRegistro" class="botonPrincipal">
+              Crear mi cuenta
+            </button>
+          </form>
+
+          <p class="enlaceAcceso">
+            ¿Ya tienes cuenta?
+            <a href="login.html">Inicia sesión</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer class="piePagina">
+      <p class="derechos">© 2026 Pawtitas</p>
+    </footer>
+
+    <!-- Conectamos las funciones necesarias -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/gestionCarrito.js" defer></script>
+    <script src="../js/registro.js" defer></script>
+  </body>
+</html>

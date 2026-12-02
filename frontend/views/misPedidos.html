@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis pedidos | Pawtitas</title>
+    <link rel="stylesheet" href="../css/estilos.css" />
+  </head>
+
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="barraSuperior">Todo lo que tu mejor amigo necesita</div>
+
+      <nav class="navegacion contenedor">
+        <a href="index.html" class="logo">Pawtitas 🐾</a>
+
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#mascotas">Mascotas</a></li>
+          <li><a href="index.html#catalogo">Productos</a></li>
+        </ul>
+
+        <div class="accionesUsuario">
+          <a href="login.html" id="enlaceCuenta">Mi cuenta</a>
+          <a href="carrito.html">
+            Carrito (<span id="cantidadCarrito">0</span>)
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Historial de compras del cliente -->
+    <main class="contenedor paginaPedidos">
+      <a href="index.html" class="enlaceVolver"> ← Volver a la tienda </a>
+
+      <h1>Mis pedidos</h1>
+
+      <p>Recuerda los favoritos que has comprado para tu mascota.</p>
+
+      <p id="mensajePedidos" role="status"></p>
+
+      <!-- Aqui mostramos los pedidos desde JS -->
+      <section id="listaPedidos" class="listaPedidos"></section>
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer class="piePagina">
+      <p class="derechos">© 2026 Pawtitas</p>
+    </footer>
+
+    <!-- Conectamos las funciones necesarias -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/gestionCarrito.js" defer></script>
+    <script src="../js/misPedidos.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+  </body>
+</html>

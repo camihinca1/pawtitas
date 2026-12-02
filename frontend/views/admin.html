@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración | Pawtitas</title>
+
+    <link rel="stylesheet" href="../css/estilos.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+
+  <body class="paginaAdmin">
+    <!-- Menu lateral -->
+    <aside class="menuAdmin">
+      <a href="index.html" class="logoAdmin">Pawtitas 🐾</a>
+
+      <p class="subtituloAdmin">Panel administrativo</p>
+
+      <nav class="navegacionAdmin">
+        <button class="opcionAdmin activa" data-seccion="dashboard">
+          <span>▦</span> Dashboard
+        </button>
+
+        <button class="opcionAdmin" data-seccion="productos">
+          <span>📦</span> Productos
+        </button>
+
+        <button class="opcionAdmin" data-seccion="pedidos">
+          <span>🛍️</span> Pedidos
+        </button>
+      </nav>
+
+      <div class="accionesAdmin">
+        <a href="index.html">🏠 Ver tienda</a>
+
+        <button id="botonCerrarSesion">↪ Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenidoAdmin">
+      <header class="encabezadoAdmin">
+        <div>
+          <h1>Panel administrativo</h1>
+          <p>Gestiona tu tienda Pawtitas</p>
+        </div>
+
+        <div class="perfilAdmin">
+          <span class="avatarAdmin">👤</span>
+
+          <div>
+            <strong id="nombreAdmin">Admin</strong>
+            <small>Administrador</small>
+          </div>
+        </div>
+      </header>
+
+      <p id="mensajeAdmin" role="status"></p>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="seccionAdmin">
+        <div class="bannerAdmin">
+          <div class="textoBannerAdmin">
+            <span class="etiquetaAdmin">
+              Pequeñas huellas, grandes logros
+            </span>
+
+            <h2 id="bienvenidaAdmin">¡Bienvenido!</h2>
+
+            <p>
+              Aquí puedes consultar el estado de tu tienda, gestionar tus
+              productos y conocer tus ventas.
+            </p>
+          </div>
+
+          <div class="imagenesBannerAdmin">
+            <img
+              src="../img/ilustraciones/perros.png"
+              alt="Ilustración de perros"
+            />
+
+            <img
+              src="../img/ilustraciones/gatos.png"
+              alt="Ilustración de gatos"
+            />
+          </div>
+        </div>
+
+        <h2 class="tituloSeccionAdmin">Resumen general</h2>
+
+        <!-- Estadisticas de la tienda -->
+        <div class="gridEstadisticas">
+          <article class="tarjetaEstadistica">
+            <span class="iconoEstadistica iconoTerracota">📦</span>
+
+            <div>
+              <p>Productos activos</p>
+              <h3 id="totalProductos">0</h3>
+            </div>
+          </article>
+
+          <article class="tarjetaEstadistica">
+            <span class="iconoEstadistica iconoVerde">📋</span>
+
+            <div>
+              <p>Unidades disponibles</p>
+              <h3 id="totalUnidades">0</h3>
+            </div>
+          </article>
+
+          <article class="tarjetaEstadistica">
+            <span class="iconoEstadistica iconoRosado">👥</span>
+
+            <div>
+              <p>Clientes registrados</p>
+              <h3 id="totalClientes">0</h3>
+            </div>
+          </article>
+
+          <article class="tarjetaEstadistica">
+            <span class="iconoEstadistica iconoBeige">🛍️</span>
+
+            <div>
+              <p>Pedidos realizados</p>
+              <h3 id="totalPedidos">0</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="gridResumenAdmin">
+          <article class="tarjetaVentas">
+            <span class="iconoEstadistica iconoVerde">💰</span>
+
+            <p>Ventas totales</p>
+
+            <h3 id="totalVentas">$0</h3>
+
+            <small>Valor acumulado de los pedidos</small>
+          </article>
+
+          <!-- Alertas de inventario -->
+          <div class="panelAdmin">
+            <div class="encabezadoAlertas">
+              <h2>Alertas de inventario</h2>
+
+              <span id="cantidadAlertas" class="contadorAlertas"> </span>
+            </div>
+
+            <div id="listaAlertas"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gestion de productos -->
+      <section id="productos" class="seccionAdmin" hidden>
+        <div class="encabezadoProductos">
+          <div>
+            <h2>Gestión de productos</h2>
+            <p>Administra el inventario de Pawtitas</p>
+          </div>
+
+          <button id="botonNuevoProducto" class="botonNuevoProducto">
+            + Nuevo producto
+          </button>
+        </div>
+
+        <div class="panelAdmin">
+          <!-- Filtros del inventario -->
+          <div class="filtrosAdmin">
+            <input
+              type="search"
+              id="busquedaAdmin"
+              placeholder="Buscar producto..."
+            />
+
+            <select id="categoriaAdmin">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+
+          <p id="cantidadProductosAdmin"></p>
+
+          <!-- Tabla de productos -->
+          <div class="contenedorTabla">
+            <table class="tablaAdmin">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Stock mínimo</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="listaProductosAdmin"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gestion de pedidos -->
+      <!-- Gestion de pedidos -->
+      <section id="pedidos" class="seccionAdmin" hidden>
+        <div class="encabezadoProductos">
+          <div>
+            <h2>Gestión de pedidos</h2>
+            <p>Consulta las compras realizadas en Pawtitas</p>
+          </div>
+        </div>
+
+        <div class="panelAdmin filtrosPedidosAdmin">
+          <div class="filtrosAdmin">
+            <input
+              type="search"
+              id="busquedaPedidosAdmin"
+              placeholder="Buscar por cliente o número de pedido..."
+            />
+          </div>
+
+          <p id="cantidadPedidosAdmin"></p>
+        </div>
+
+        <div id="listaPedidosAdmin" class="gridPedidosAdmin"></div>
+      </section>
+      <footer class="pieAdmin">
+        Pawtitas · Administración de la tienda 🐾
+      </footer>
+    </main>
+
+    <!-- Formulario para crear y editar productos -->
+    <dialog id="modalProducto" class="modalProducto">
+      <div class="encabezadoModal">
+        <h2 id="tituloModalProducto">Nuevo producto</h2>
+
+        <button
+          type="button"
+          id="cerrarModalProducto"
+          class="cerrarModal"
+          aria-label="Cerrar formulario"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="formularioProducto" class="formularioProducto">
+        <input type="hidden" id="idProductoAdmin" />
+
+        <div class="campoFormulario">
+          <label for="nombreProductoAdmin">Nombre del producto</label>
+
+          <input
+            type="text"
+            id="nombreProductoAdmin"
+            maxlength="150"
+            required
+          />
+        </div>
+
+        <div class="filaFormulario">
+          <div class="campoFormulario">
+            <label for="categoriaProductoAdmin">Categoría</label>
+
+            <select id="categoriaProductoAdmin" required>
+              <option value="">Seleccionar categoría</option>
+            </select>
+          </div>
+
+          <fieldset class="campoMascotasAdmin">
+            <legend>Tipo de mascota</legend>
+
+            <div id="mascotasProductoAdmin" class="opcionesMascotasAdmin"></div>
+          </fieldset>
+        </div>
+
+        <div class="campoFormulario">
+          <label for="descripcionProductoAdmin">Descripción</label>
+
+          <textarea id="descripcionProductoAdmin" rows="3" required></textarea>
+        </div>
+
+        <div class="campoFormulario">
+          <label for="especificacionesProductoAdmin"> Especificaciones </label>
+
+          <textarea
+            id="especificacionesProductoAdmin"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <div class="filaInventarioAdmin">
+          <div class="campoFormulario">
+            <label for="precioProductoAdmin">Precio (COP)</label>
+
+            <input
+              type="number"
+              id="precioProductoAdmin"
+              min="0.01"
+              step="0.01"
+              max="9999999999.99"
+              required
+            />
+          </div>
+
+          <div class="campoFormulario">
+            <label for="stockProductoAdmin">Stock</label>
+
+            <input
+              type="number"
+              id="stockProductoAdmin"
+              min="0"
+              step="1"
+              max="2147483647"
+              required
+            />
+          </div>
+
+          <div class="campoFormulario">
+            <label for="stockMinimoProductoAdmin">Stock mínimo</label>
+
+            <input
+              type="number"
+              id="stockMinimoProductoAdmin"
+              min="0"
+              step="1"
+              max="2147483647"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="campoFormulario">
+          <label for="vencimientoProductoAdmin">
+            Fecha de vencimiento (opcional)
+          </label>
+
+          <input type="date" id="vencimientoProductoAdmin" />
+        </div>
+
+        <div class="campoFormulario">
+          <label for="imagenProductoAdmin"> URL de la imagen (opcional) </label>
+
+          <input
+            type="url"
+            id="imagenProductoAdmin"
+            placeholder="https://..."
+          />
+        </div>
+
+        <div class="vistaPreviaProducto">
+          <img
+            id="vistaPreviaImagen"
+            src="../img/productos/predeterminada.png"
+            alt="Vista previa del producto"
+          />
+
+          <p>
+            Si no agregas una imagen, se utilizará la imagen predeterminada de
+            Pawtitas.
+          </p>
+        </div>
+
+        <p id="mensajeFormularioProducto" role="status"></p>
+
+        <div class="accionesFormularioProducto">
+          <button
+            type="button"
+            id="cancelarProducto"
+            class="botonCancelarProducto"
+          >
+            Cancelar
+          </button>
+
+          <button type="submit" id="guardarProducto" class="botonNuevoProducto">
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../js/api.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+  </body>
+</html>
