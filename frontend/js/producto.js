@@ -8,7 +8,6 @@ const idProducto = Number(parametros.get("id"));
 
 // Consultamos el producto en la API
 async function cargarProducto() {
-  // Verificamos que el ID sea valido
   if (!Number.isInteger(idProducto) || idProducto <= 0) {
     mensajeDetalle.textContent = "Producto no válido";
     return;
@@ -17,21 +16,18 @@ async function cargarProducto() {
   mensajeDetalle.textContent = "Cargando producto...";
 
   try {
-    // Solicitamos los datos del producto seleccionado
     const producto = await peticionAPI("productos.php?id=" + idProducto);
 
     renderizarProducto(producto);
 
     mensajeDetalle.textContent = "";
   } catch (error) {
-    // Mostramos el error si falla la consulta
     mensajeDetalle.textContent = error.message;
   }
 }
 
 // Mostramos la informacion del producto
 function renderizarProducto(producto) {
-  // Verificamos si hay unidades disponibles
   const stock = Number(producto.stock);
   const disponible = stock > 0;
 
@@ -123,19 +119,20 @@ function renderizarProducto(producto) {
 
   // Activamos los controles de cantidad
   configurarCantidad(stock);
+
+  // Agregamos la cantidad seleccionada al carrito
+  document.getElementById("agregarCarrito").addEventListener("click", () => {
+    const cantidad = Number(document.getElementById("cantidad").value);
+
+    try {
+      agregarAlCarrito(producto, cantidad);
+
+      alert("Producto agregado al carrito");
+    } catch (error) {
+      alert(error.message);
+    }
+  });
 }
-// Agregamos la cantidad seleccionada al carrito
-document.getElementById("agregarCarrito").addEventListener("click", () => {
-  const cantidad = Number(document.getElementById("cantidad").value);
-
-  try {
-    agregarAlCarrito(producto, cantidad);
-
-    alert("Producto agregado al carrito");
-  } catch (error) {
-    alert(error.message);
-  }
-});
 
 // Controlamos la cantidad seleccionada
 function configurarCantidad(stock) {
@@ -148,23 +145,20 @@ function configurarCantidad(stock) {
     return;
   }
 
-  // Disminuimos la cantidad sin bajar de uno
   disminuir.addEventListener("click", () => {
     if (Number(cantidad.value) > 1) {
       cantidad.value = Number(cantidad.value) - 1;
     }
   });
 
-  // Aumentamos la cantidad sin superar el stock
   aumentar.addEventListener("click", () => {
     if (Number(cantidad.value) < stock) {
       cantidad.value = Number(cantidad.value) + 1;
     }
   });
 
-  // Validamos la cantidad si el cliente la escribe manualmente
+  // Validamos la cantidad ingresada manualmente
   cantidad.addEventListener("change", () => {
-    // Convertimos la cantidad en un numero entero
     let valor = Math.trunc(Number(cantidad.value));
 
     if (!Number.isFinite(valor) || valor < 1) {
