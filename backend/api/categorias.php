@@ -25,5 +25,6 @@ try {
             responder(['error' => 'Método no permitido'], 405);
     }
 } catch (PDOException $e) {
+    error_log('Error PostgreSQL: ' . $e->getMessage());
     responder(['error' => 'Error en la base de datos'], 500);
 }
