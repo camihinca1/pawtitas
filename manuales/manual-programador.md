@@ -138,167 +138,21 @@ El modelo es **relacional (PostgreSQL)**.
 
 ### 3.1 Diagrama Entidad-Relación (DER)
 
-```mermaid
-erDiagram
-    USUARIO ||--o| CLIENTE : "es un"
-    USUARIO ||--o| ADMINISTRADOR : "es un"
-    CATEGORIA ||--o{ PRODUCTO : "clasifica"
-    PRODUCTO ||--o{ SERVIR : "se asocia"
-    MASCOTA ||--o{ SERVIR : "se asocia"
-    CLIENTE ||--o{ PEDIDO : "realiza"
-    PEDIDO ||--o{ CONTENER : "incluye"
-    PRODUCTO ||--o{ CONTENER : "aparece en"
+![Diagrama Entidad Relacion](capturas/01P-DER.png)
 
-    USUARIO {
-        int id_usuario PK
-        varchar nombre
-        varchar apellido
-        varchar correo UK
-        varchar clave
-        timestamp fecha_registro
-    }
-    CLIENTE {
-        int id_usuario PK, FK
-        varchar telefono
-        varchar ciudad
-        varchar via
-        varchar numero
-    }
-    ADMINISTRADOR {
-        int id_usuario PK, FK
-    }
-    CATEGORIA {
-        int id_categoria PK
-        varchar nombre UK
-    }
-    MASCOTA {
-        int id_mascota PK
-        varchar tipo UK
-    }
-    PRODUCTO {
-        int id_producto PK
-        varchar nombre
-        text descripcion
-        text especificaciones
-        numeric precio
-        int stock
-        int stock_minimo
-        text imagen_url
-        date fecha_vencimiento
-        boolean activo
-        timestamp fecha_registro
-        int id_categoria FK
-    }
-    PEDIDO {
-        int id_pedido PK
-        timestamp fecha_pedido
-        int id_cliente FK
-    }
-    CONTENER {
-        int id_pedido PK, FK
-        int id_producto PK, FK
-        int cantidad
-        numeric precio_unitario
-    }
-    SERVIR {
-        int id_producto PK, FK
-        int id_mascota PK, FK
-    }
-```
+### 3.2 Modelo Relacional
 
-Relaciones:
+![Modelo Relacional](capturas/02P-modelo-relacional.png)
 
-- `usuario` se especializa en `cliente` (1:0..1) o `administrador` (1:0..1). El rol se determina por la tabla en la que exista el `id_usuario`.
-- `categoria` 1:N `producto`.
-- `producto` N:M `mascota`, resuelta por la tabla `servir`.
-- `cliente` 1:N `pedido`.
-- `pedido` N:M `producto`, resuelta por la tabla `contener` (guarda `cantidad` y `precio_unitario` histórico).
+### 3.3 Diccionario de datos
 
-### 3.2 Diccionario de datos
+![Diccionario de datos 1](capturas/03P-diccionario-datos1.png)
+![Diccionario de datos 2](capturas/03P-diccionario-datos2.png)
+![Diccionario de datos 3](capturas/03P-diccionario-datos3.png)
+![Diccionario de datos 4](capturas/03P-diccionario-datos4.png)
+![Diccionario de datos 5](capturas/03P-diccionario-datos5.png)
 
-#### Tabla `usuario`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_usuario` | SERIAL | PK | Identificador del usuario. |
-| `nombre` | VARCHAR(50) | NOT NULL | Nombre. |
-| `apellido` | VARCHAR(50) | NOT NULL | Apellido. |
-| `correo` | VARCHAR(150) | NOT NULL, UNIQUE | Correo (usuario de acceso). |
-| `clave` | VARCHAR(255) | NOT NULL | Contraseña cifrada (bcrypt). |
-| `fecha_registro` | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Fecha de alta. |
-
-#### Tabla `cliente`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_usuario` | INTEGER | PK, FK → `usuario(id_usuario)` | Usuario asociado. |
-| `telefono` | VARCHAR(20) | NOT NULL | Teléfono. |
-| `ciudad` | VARCHAR(80) | NOT NULL | Ciudad. |
-| `via` | VARCHAR(100) | NOT NULL | Vía de dirección. |
-| `numero` | VARCHAR(30) | NOT NULL | Número de dirección. |
-
-#### Tabla `administrador`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_usuario` | INTEGER | PK, FK → `usuario(id_usuario)` | Usuario con rol administrador. |
-
-#### Tabla `categoria`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_categoria` | SERIAL | PK | Identificador. |
-| `nombre` | VARCHAR(80) | NOT NULL, UNIQUE | Nombre de categoría. |
-
-#### Tabla `mascota`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_mascota` | SERIAL | PK | Identificador. |
-| `tipo` | VARCHAR(30) | NOT NULL, UNIQUE, CHECK IN ('Perro','Gato') | Tipo de mascota. |
-
-#### Tabla `producto`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_producto` | SERIAL | PK | Identificador. |
-| `nombre` | VARCHAR(150) | NOT NULL | Nombre. |
-| `descripcion` | TEXT | NOT NULL | Descripción. |
-| `especificaciones` | TEXT | NOT NULL | Especificaciones. |
-| `precio` | NUMERIC(12,2) | NOT NULL, CHECK > 0 | Precio unitario (COP). |
-| `stock` | INTEGER | NOT NULL, DEFAULT 0, CHECK >= 0 | Unidades disponibles. |
-| `stock_minimo` | INTEGER | NOT NULL, CHECK >= 0 | Umbral para alerta de stock. |
-| `imagen_url` | TEXT | NOT NULL | URL de imagen (o `predeterminada.png`). |
-| `fecha_vencimiento` | DATE | NULL | Fecha de vencimiento (perecederos). |
-| `activo` | BOOLEAN | NOT NULL, DEFAULT TRUE | Eliminación lógica. |
-| `fecha_registro` | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Fecha de alta. |
-| `id_categoria` | INTEGER | NOT NULL, FK → `categoria(id_categoria)` | Categoría. |
-
-#### Tabla `pedido`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_pedido` | SERIAL | PK | Identificador. |
-| `fecha_pedido` | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Fecha del pedido. |
-| `id_cliente` | INTEGER | NOT NULL, FK → `cliente(id_usuario)` | Cliente que compra. |
-
-#### Tabla `contener`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_pedido` | INTEGER | PK, FK → `pedido(id_pedido)` | Pedido. |
-| `id_producto` | INTEGER | PK, FK → `producto(id_producto)` | Producto. |
-| `cantidad` | INTEGER | NOT NULL, CHECK > 0 | Unidades compradas. |
-| `precio_unitario` | NUMERIC(12,2) | NOT NULL, CHECK > 0 | Precio al momento de la compra. |
-
-#### Tabla `servir`
-
-| Columna | Tipo | Restricciones | Descripción |
-|---------|------|---------------|-------------|
-| `id_producto` | INTEGER | PK, FK → `producto(id_producto)` | Producto. |
-| `id_mascota` | INTEGER | PK, FK → `mascota(id_mascota)` | Tipo de mascota destino. |
-
-### 3.3 Script de creación de tablas
+### 3.4 Script de creación de tablas
 
 El script completo (con datos iniciales) está en `database/pawtitas.sql`. El DDL de creación es:
 
