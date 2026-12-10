@@ -1,3 +1,4 @@
+// Obtenemos los elementos del HTML por su ID o clase
 const mensajeAdmin = document.getElementById("mensajeAdmin");
 const opcionesAdmin = document.querySelectorAll(".opcionAdmin");
 const seccionesAdmin = document.querySelectorAll(".seccionAdmin");
@@ -5,18 +6,22 @@ const seccionesAdmin = document.querySelectorAll(".seccionAdmin");
 // Verificamos que el usuario sea administrador
 async function iniciarAdmin() {
   try {
+    // Esperamos la respuesta del backend sobre la sesion
     const sesion = await peticionAPI("auth.php");
 
+    // Si no ha iniciado sesion lo enviamos al login
     if (!sesion.autenticado) {
       window.location.href = "login.html";
       return;
     }
 
+    // Si no es administrador lo enviamos al catalogo
     if (sesion.usuario.rol !== "administrador") {
       window.location.href = "index.html";
       return;
     }
 
+    // Cambiamos el texto visible con el nombre del administrador
     document.getElementById("bienvenidaAdmin").textContent =
       "¡Bienvenido, " + sesion.usuario.nombre + "!";
 
@@ -34,6 +39,7 @@ async function cargarDashboard() {
   const datos = await peticionAPI("dashboard.php");
   const resumen = datos.resumen;
 
+  // Mostramos los datos recibidos de la API
   document.getElementById("totalProductos").textContent =
     resumen.total_productos;
 
@@ -43,6 +49,7 @@ async function cargarDashboard() {
 
   document.getElementById("totalPedidos").textContent = resumen.total_pedidos;
 
+  // Mostramos las ventas en pesos colombianos
   document.getElementById("totalVentas").textContent = formatearPrecio(
     resumen.total_ventas,
   );
@@ -55,11 +62,14 @@ function renderizarAlertas(alertas) {
   const listaAlertas = document.getElementById("listaAlertas");
   const cantidadAlertas = document.getElementById("cantidadAlertas");
 
+  // Limpiamos las alertas anteriores para no repetirlas
   listaAlertas.innerHTML = "";
 
+  // Usamos un ternario para mostrar alerta en singular o plural
   cantidadAlertas.textContent =
     alertas.length + (alertas.length === 1 ? " alerta" : " alertas");
 
+  // toggle agrega o quita la clase dependiendo de la condicion
   cantidadAlertas.classList.toggle("sinPendientes", alertas.length === 0);
 
   // Mostramos un mensaje si el inventario esta al dia
@@ -80,16 +90,19 @@ function renderizarAlertas(alertas) {
     return;
   }
 
+  // Recorremos el arreglo y creamos una tarjeta por cada alerta
   alertas.forEach((producto) => {
     const alerta = document.createElement("article");
     const agotado = Number(producto.stock) === 0;
 
     alerta.className = "alertaStock";
 
+    // Cambiamos el estilo si el producto esta agotado
     if (agotado) {
       alerta.classList.add("alertaAgotado");
     }
 
+    // Generamos el HTML con los datos de cada producto
     alerta.innerHTML = `
             <div class="infoAlerta">
 
@@ -110,19 +123,25 @@ function renderizarAlertas(alertas) {
             </span>
         `;
 
+    // Agregamos la tarjeta al contenedor de alertas
     listaAlertas.appendChild(alerta);
   });
 }
 
 // Cambiamos la seccion visible del panel
 opcionesAdmin.forEach((opcion) => {
+  // Escuchamos el clic de cada opcion del menu
   opcion.addEventListener("click", async () => {
+    // Quitamos la clase activa de todos los botones
     opcionesAdmin.forEach((boton) => {
       boton.classList.remove("activa");
     });
 
+    // Agregamos la clase al boton seleccionado
     opcion.classList.add("activa");
 
+    // dataset obtiene el atributo data-seccion del HTML
+    // hidden oculta las secciones que no fueron seleccionadas
     seccionesAdmin.forEach((seccion) => {
       seccion.hidden = seccion.id !== opcion.dataset.seccion;
     });
@@ -130,6 +149,7 @@ opcionesAdmin.forEach((opcion) => {
       mensajeAdmin.textContent = "";
       mensajeAdmin.className = "";
 
+      // Cargamos la informacion dependiendo de la seccion seleccionada
       if (opcion.dataset.seccion === "dashboard") {
         await cargarDashboard();
       } else if (opcion.dataset.seccion === "productos") {
@@ -145,11 +165,12 @@ opcionesAdmin.forEach((opcion) => {
   });
 });
 
-// Cerramos la sesion del administrador
+// Cerramos la sesion del administrador al hacer clic
 document
   .getElementById("botonCerrarSesion")
   .addEventListener("click", async () => {
     try {
+      // DELETE le indica a la API que debe cerrar la sesion
       await peticionAPI("auth.php", {
         method: "DELETE",
       });
@@ -160,12 +181,14 @@ document
       mensajeAdmin.className = "mensajeError";
     }
   });
+
 const listaProductosAdmin = document.getElementById("listaProductosAdmin");
 
 const busquedaAdmin = document.getElementById("busquedaAdmin");
 
 const categoriaAdmin = document.getElementById("categoriaAdmin");
 
+// Arreglos donde guardamos los datos recibidos del backend
 let productosAdmin = [];
 let categoriasAdmin = [];
 
@@ -173,11 +196,14 @@ let categoriasAdmin = [];
 async function cargarCategoriasAdmin() {
   categoriasAdmin = await peticionAPI("categorias.php");
 
+  // Reiniciamos el selector para evitar categorias repetidas
   categoriaAdmin.innerHTML = '<option value="">Todas las categorías</option>';
 
+  // Creamos una opcion por cada categoria recibida
   categoriasAdmin.forEach((categoria) => {
     const opcion = document.createElement("option");
 
+    // value guarda el ID y textContent muestra el nombre
     opcion.value = categoria.id_categoria;
     opcion.textContent = categoria.nombre;
 
@@ -194,15 +220,20 @@ async function cargarProductosAdmin() {
 
 // Filtramos por nombre y categoria
 function filtrarProductosAdmin() {
+  // Quitamos espacios y pasamos el texto a minusculas
   const busqueda = busquedaAdmin.value.trim().toLowerCase();
   const categoria = categoriaAdmin.value;
 
+  // filter devuelve un nuevo arreglo con los productos que cumplen las condiciones
   const productosFiltrados = productosAdmin.filter((producto) => {
+    // includes verifica si el nombre contiene el texto buscado
     const coincideNombre = producto.nombre.toLowerCase().includes(busqueda);
 
+    // Si no seleccionamos una categoria se aceptan todas
     const coincideCategoria =
       categoria === "" || Number(producto.id_categoria) === Number(categoria);
 
+    // El producto debe cumplir ambas condiciones
     return coincideNombre && coincideCategoria;
   });
 
@@ -211,6 +242,7 @@ function filtrarProductosAdmin() {
 
 // Mostramos los productos en la tabla
 function renderizarProductosAdmin(productos) {
+  // Limpiamos la tabla antes de generar las filas nuevas
   listaProductosAdmin.innerHTML = "";
 
   document.getElementById("cantidadProductosAdmin").textContent =
@@ -228,20 +260,23 @@ function renderizarProductosAdmin(productos) {
     return;
   }
 
+  // Creamos una fila de la tabla por cada producto
   productos.forEach((producto) => {
     const fila = document.createElement("tr");
 
+    // find busca la categoria que corresponde al producto
     const categoria = categoriasAdmin.find(
       (categoria) =>
         Number(categoria.id_categoria) === Number(producto.id_categoria),
     );
 
+    // Si no encontramos la categoria mostramos un texto alternativo
     const nombreCategoria = categoria ? categoria.nombre : "Sin categoría";
 
     let estado = "Disponible";
     let claseEstado = "estadoDisponible";
 
-    // Revisamos el estado del stock
+    // Revisamos el estado del stock y asignamos su clase CSS
     if (Number(producto.stock) === 0) {
       estado = "Agotado";
       claseEstado = "estadoAgotado";
@@ -250,6 +285,7 @@ function renderizarProductosAdmin(productos) {
       claseEstado = "estadoStockBajo";
     }
 
+    // Usamos comillas invertidas para generar HTML e insertar variables con ${}
     fila.innerHTML = `
             <td>
                 <div class="productoTabla">
@@ -295,17 +331,20 @@ function renderizarProductosAdmin(productos) {
             </td>
         `;
 
+    // Buscamos la imagen de la fila y verificamos que cargue
     verificarImagen(fila.querySelector("img"));
 
     listaProductosAdmin.appendChild(fila);
   });
 }
 
-// Actualizamos la tabla al utilizar los filtros
+// input detecta los cambios mientras escribimos
 busquedaAdmin.addEventListener("input", filtrarProductosAdmin);
 
+// change detecta cuando seleccionamos otra categoria
 categoriaAdmin.addEventListener("change", filtrarProductosAdmin);
 
+// Obtenemos los elementos del formulario de productos
 const modalProducto = document.getElementById("modalProducto");
 
 const formularioProducto = document.getElementById("formularioProducto");
@@ -320,6 +359,7 @@ const vistaPreviaImagen = document.getElementById("vistaPreviaImagen");
 
 const guardarProducto = document.getElementById("guardarProducto");
 
+// Controlamos si hay un producto que se esta guardando
 let guardandoProducto = false;
 
 // Cargamos las categorias y mascotas del formulario
@@ -328,6 +368,7 @@ async function cargarOpcionesFormulario() {
 
   selectCategoria.innerHTML = '<option value="">Seleccionar categoría</option>';
 
+  // Creamos las opciones con las categorias que ya tenemos cargadas
   categoriasAdmin.forEach((categoria) => {
     const opcion = document.createElement("option");
 
@@ -343,6 +384,7 @@ async function cargarOpcionesFormulario() {
 
   contenedorMascotas.innerHTML = "";
 
+  // Creamos un checkbox por cada tipo de mascota
   mascotas.forEach((mascota) => {
     const etiqueta = document.createElement("label");
 
@@ -354,6 +396,7 @@ async function cargarOpcionesFormulario() {
 
     etiqueta.appendChild(checkbox);
 
+    // Agregamos el nombre de la mascota al lado del checkbox
     etiqueta.appendChild(document.createTextNode(mascota.tipo));
 
     contenedorMascotas.appendChild(etiqueta);
@@ -364,6 +407,7 @@ async function cargarOpcionesFormulario() {
 function actualizarVistaPrevia() {
   const imagen = imagenProductoAdmin.value.trim();
 
+  // La expresion regular verifica si la URL comienza por HTTP o HTTPS
   if (/^https?:\/\//i.test(imagen)) {
     vistaPreviaImagen.src = imagen;
   } else {
@@ -371,19 +415,23 @@ function actualizarVistaPrevia() {
   }
 }
 
+// Escuchamos el error de carga de la imagen
 vistaPreviaImagen.addEventListener("error", () => {
   const predeterminada = "../img/productos/predeterminada.png";
 
+  // endsWith verifica como termina la ruta para evitar repetir el error
   if (!vistaPreviaImagen.src.endsWith("/predeterminada.png")) {
     vistaPreviaImagen.src = predeterminada;
   }
 });
 
+// Actualizamos la vista previa mientras se escribe la URL
 imagenProductoAdmin.addEventListener("input", actualizarVistaPrevia);
 
-// Abrimos el formulario para crear o editar
+// Abrimos el mismo formulario para crear o editar
 async function abrirFormularioProducto(id = null) {
   try {
+    // reset limpia los campos del formulario
     formularioProducto.reset();
 
     mensajeFormularioProducto.textContent = "";
@@ -391,15 +439,17 @@ async function abrirFormularioProducto(id = null) {
 
     document.getElementById("idProductoAdmin").value = "";
 
+    // Cambiamos el titulo dependiendo de si recibimos un ID
     document.getElementById("tituloModalProducto").textContent =
       id === null ? "Nuevo producto" : "Editar producto";
 
     await cargarOpcionesFormulario();
 
-    // Cargamos los datos si estamos editando
+    // Si recibimos un ID consultamos los datos del producto
     if (id !== null) {
       const producto = await peticionAPI("productos.php?id=" + id);
 
+      // Llenamos el formulario con los datos actuales del producto
       document.getElementById("idProductoAdmin").value = producto.id_producto;
 
       document.getElementById("nombreProductoAdmin").value = producto.nombre;
@@ -420,6 +470,7 @@ async function abrirFormularioProducto(id = null) {
       document.getElementById("stockMinimoProductoAdmin").value =
         producto.stock_minimo;
 
+      // Si no hay fecha de vencimiento dejamos el campo vacio
       document.getElementById("vencimientoProductoAdmin").value =
         producto.fecha_vencimiento || "";
 
@@ -428,11 +479,14 @@ async function abrirFormularioProducto(id = null) {
           ? ""
           : producto.imagen_url || "";
 
+      // map convierte todos los IDs de las mascotas a numeros
       const mascotasSeleccionadas = producto.mascotas.map(Number);
 
+      // Marcamos los checkbox de las mascotas asociadas al producto
       document
         .querySelectorAll('input[name="mascotasProducto"]')
         .forEach((checkbox) => {
+          // includes verifica si el ID esta dentro del arreglo
           checkbox.checked = mascotasSeleccionadas.includes(
             Number(checkbox.value),
           );
@@ -441,6 +495,7 @@ async function abrirFormularioProducto(id = null) {
 
     actualizarVistaPrevia();
 
+    // Abrimos el modal si todavia no esta abierto
     if (!modalProducto.open) {
       modalProducto.showModal();
     }
@@ -450,13 +505,14 @@ async function abrirFormularioProducto(id = null) {
   }
 }
 
-// Cerramos el formulario
+// Cerramos el formulario solo si no se esta guardando
 function cerrarFormularioProducto() {
   if (!guardandoProducto) {
     modalProducto.close();
   }
 }
 
+// Escuchamos los botones de cerrar y cancelar
 document
   .getElementById("cerrarModalProducto")
   .addEventListener("click", cerrarFormularioProducto);
@@ -465,30 +521,35 @@ document
   .getElementById("cancelarProducto")
   .addEventListener("click", cerrarFormularioProducto);
 
+// Evitamos cerrar el modal con Escape mientras se guarda
 modalProducto.addEventListener("cancel", (evento) => {
   if (guardandoProducto) {
     evento.preventDefault();
   }
 });
 
-// Abrimos el formulario de un nuevo producto
+// Abrimos el formulario sin ID para crear un nuevo producto
 document.getElementById("botonNuevoProducto").addEventListener("click", () => {
   abrirFormularioProducto();
 });
 
-// Detectamos el boton editar de cada producto
+// Escuchamos los clics desde la tabla para detectar el boton editar
 listaProductosAdmin.addEventListener("click", (evento) => {
+  // closest busca el boton editar mas cercano al elemento del clic
   const boton = evento.target.closest(".botonEditar");
 
   if (boton) {
+    // dataset.id obtiene el ID guardado en el atributo data-id
     abrirFormularioProducto(Number(boton.dataset.id));
   }
 });
 
-// Guardamos los datos del producto
+// Guardamos los datos cuando se envia el formulario
 formularioProducto.addEventListener("submit", async (evento) => {
+  // Evitamos que el formulario recargue la pagina
   evento.preventDefault();
 
+  // Evitamos que se envie nuevamente mientras se esta guardando
   if (guardandoProducto) {
     return;
   }
@@ -498,10 +559,13 @@ formularioProducto.addEventListener("submit", async (evento) => {
 
   const id = document.getElementById("idProductoAdmin").value;
 
+  // Array.from convierte los elementos seleccionados en un arreglo
+  // map obtiene el ID de cada checkbox marcado y lo convierte a numero
   const mascotas = Array.from(
     document.querySelectorAll('input[name="mascotasProducto"]:checked'),
   ).map((checkbox) => Number(checkbox.value));
 
+  // Validamos que se seleccione al menos una mascota
   if (mascotas.length === 0) {
     mensajeFormularioProducto.textContent =
       "Selecciona al menos un tipo de mascota";
@@ -511,7 +575,7 @@ formularioProducto.addEventListener("submit", async (evento) => {
     return;
   }
 
-  // Recogemos los datos del formulario
+  // Recogemos los datos del formulario en un objeto
   const datos = {
     nombre: document.getElementById("nombreProductoAdmin").value.trim(),
 
@@ -523,6 +587,7 @@ formularioProducto.addEventListener("submit", async (evento) => {
       .getElementById("especificacionesProductoAdmin")
       .value.trim(),
 
+    // Convertimos los campos numericos porque value devuelve texto
     precio: Number(document.getElementById("precioProductoAdmin").value),
 
     stock: Number(document.getElementById("stockProductoAdmin").value),
@@ -535,6 +600,7 @@ formularioProducto.addEventListener("submit", async (evento) => {
       document.getElementById("categoriaProductoAdmin").value,
     ),
 
+    // Si no se selecciona una fecha enviamos null
     fecha_vencimiento:
       document.getElementById("vencimientoProductoAdmin").value || null,
 
@@ -543,6 +609,7 @@ formularioProducto.addEventListener("submit", async (evento) => {
     mascotas: mascotas,
   };
 
+  // Verificamos que los campos de texto obligatorios esten completos
   if (!datos.nombre || !datos.descripcion || !datos.especificaciones) {
     mensajeFormularioProducto.textContent =
       "Completa todos los campos obligatorios";
@@ -552,23 +619,27 @@ formularioProducto.addEventListener("submit", async (evento) => {
     return;
   }
 
+  // Deshabilitamos el boton para evitar envios repetidos
   guardandoProducto = true;
   guardarProducto.disabled = true;
   guardarProducto.textContent = "Guardando...";
 
   try {
-    // Elegimos POST o PUT segun la operacion
+    // Si existe un ID usamos PUT para editar, si no usamos POST para crear
     const ruta = id ? "productos.php?id=" + id : "productos.php";
 
     const metodo = id ? "PUT" : "POST";
 
+    // Enviamos la peticion al backend con el metodo correspondiente
     const respuesta = await peticionAPI(ruta, {
       method: metodo,
 
+      // Indicamos que los datos enviados estan en formato JSON
       headers: {
         "Content-Type": "application/json",
       },
 
+      // stringify convierte el objeto de JavaScript a JSON
       body: JSON.stringify(datos),
     });
 
@@ -577,7 +648,7 @@ formularioProducto.addEventListener("submit", async (evento) => {
     mensajeAdmin.textContent = respuesta.mensaje;
     mensajeAdmin.className = "mensajeExito";
 
-    // Actualizamos el inventario y las estadisticas
+    // Volvemos a consultar el inventario y las estadisticas
     try {
       await cargarProductosAdmin();
       await cargarDashboard();
@@ -589,13 +660,16 @@ formularioProducto.addEventListener("submit", async (evento) => {
     mensajeFormularioProducto.textContent = error.message;
     mensajeFormularioProducto.className = "mensajeError";
   } finally {
+    // finally se ejecuta tanto si se guarda correctamente como si ocurre un error
     guardandoProducto = false;
     guardarProducto.disabled = false;
     guardarProducto.textContent = "Guardar producto";
   }
 });
+
 // Eliminamos el producto seleccionado
 async function eliminarProductoAdmin(id) {
+  // Buscamos el producto dentro del arreglo por su ID
   const producto = productosAdmin.find(
     (producto) => Number(producto.id_producto) === id,
   );
@@ -604,6 +678,7 @@ async function eliminarProductoAdmin(id) {
     return;
   }
 
+  // confirm devuelve true si el usuario acepta y false si cancela
   const confirmar = confirm(
     '¿Deseas eliminar el producto "' + producto.nombre + '"?',
   );
@@ -616,6 +691,7 @@ async function eliminarProductoAdmin(id) {
   mensajeAdmin.className = "";
 
   try {
+    // Enviamos una peticion DELETE con el ID del producto
     const respuesta = await peticionAPI("productos.php?id=" + id, {
       method: "DELETE",
     });
@@ -637,11 +713,12 @@ async function eliminarProductoAdmin(id) {
   }
 }
 
-// Detectamos el boton eliminar de la tabla
+// Detectamos el boton eliminar desde el contenedor de la tabla
 listaProductosAdmin.addEventListener("click", async (evento) => {
   const boton = evento.target.closest(".botonEliminar");
 
   if (boton && !boton.disabled) {
+    // Deshabilitamos el boton mientras se realiza la peticion
     boton.disabled = true;
 
     try {
@@ -651,10 +728,12 @@ listaProductosAdmin.addEventListener("click", async (evento) => {
     }
   }
 });
+
 const listaPedidosAdmin = document.getElementById("listaPedidosAdmin");
 
 const busquedaPedidosAdmin = document.getElementById("busquedaPedidosAdmin");
 
+// Guardamos los pedidos recibidos del backend
 let pedidosAdmin = [];
 
 // Consultamos los pedidos de todos los clientes
@@ -666,13 +745,17 @@ async function cargarPedidosAdmin() {
 
 // Buscamos por cliente o numero de pedido
 function filtrarPedidosAdmin() {
+  // Pasamos la busqueda a minusculas y quitamos los espacios de los extremos
   const busqueda = busquedaPedidosAdmin.value.trim().toLowerCase();
 
+  // filter devuelve los pedidos que coinciden con la busqueda
   const pedidosFiltrados = pedidosAdmin.filter((pedido) => {
     const cliente = (pedido.nombre + " " + pedido.apellido).toLowerCase();
 
+    // Convertimos el ID a texto para poder utilizar includes
     const numeroPedido = String(pedido.id_pedido);
 
+    // Buscamos por nombre o por numero de pedido quitando el simbolo #
     return (
       cliente.includes(busqueda) ||
       numeroPedido.includes(busqueda.replace("#", ""))
@@ -684,6 +767,7 @@ function filtrarPedidosAdmin() {
 
 // Organizamos la fecha del pedido
 function formatearFechaAdmin(fecha) {
+  // Creamos un objeto Date y mostramos la fecha con el formato de Colombia
   return new Date(fecha.replace(" ", "T")).toLocaleDateString("es-CO", {
     day: "numeric",
     month: "long",
@@ -693,6 +777,7 @@ function formatearFechaAdmin(fecha) {
 
 // Mostramos los pedidos y sus productos
 function renderizarPedidosAdmin(pedidos) {
+  // Limpiamos los pedidos anteriores
   listaPedidosAdmin.innerHTML = "";
 
   document.getElementById("cantidadPedidosAdmin").textContent =
@@ -708,12 +793,14 @@ function renderizarPedidosAdmin(pedidos) {
     return;
   }
 
+  // Creamos una tarjeta por cada pedido
   pedidos.forEach((pedido) => {
     const tarjeta = document.createElement("article");
 
     tarjeta.className = "tarjetaPedidoAdmin";
 
-    // Generamos el detalle de los productos comprados
+    // map transforma cada producto en un bloque de HTML
+    // join une todos los bloques en una sola cadena sin separadores
     const detalles = pedido.productos
       .map((producto) => {
         const cantidad = Number(producto.cantidad);
@@ -744,6 +831,7 @@ function renderizarPedidosAdmin(pedidos) {
       })
       .join("");
 
+    // Generamos el HTML con los datos del pedido y sus productos
     tarjeta.innerHTML = `
 
             <div class="encabezadoPedidoAdmin">
@@ -776,9 +864,13 @@ function renderizarPedidosAdmin(pedidos) {
             </div>
         `;
 
+    // Agregamos la tarjeta al contenedor de pedidos
     listaPedidosAdmin.appendChild(tarjeta);
   });
 }
 
+// Actualizamos los pedidos mientras se escribe en el buscador
 busquedaPedidosAdmin.addEventListener("input", filtrarPedidosAdmin);
+
+// Ejecutamos la funcion que verifica la sesion e inicia el panel
 iniciarAdmin();
