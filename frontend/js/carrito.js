@@ -1,4 +1,4 @@
-// Obtenemos los elementos del HTML
+// Obtenemos los elementos del HTML mediante su ID
 const listaCarrito = document.getElementById('listaCarrito');
 const mensajeCarrito = document.getElementById('mensajeCarrito');
 const botonVaciar = document.getElementById('vaciarCarrito');
@@ -7,11 +7,13 @@ const botonFinalizar = document.getElementById('finalizarCompra');
 // Mostramos los productos guardados en el carrito
 function renderizarCarrito() {
 
+    // Recuperamos los productos almacenados en localStorage
     const carrito = obtenerCarrito();
 
+    // Limpiamos el contenido anterior para evitar duplicados
     listaCarrito.innerHTML = '';
 
-    // Verificamos si el carrito esta vacio
+    // Length nos indica la cantidad de elementos del arreglo
     if (carrito.length === 0) {
 
         listaCarrito.innerHTML = `
@@ -26,16 +28,20 @@ function renderizarCarrito() {
         `;
     }
 
-    // Creamos una tarjeta por cada producto
+    // Recorremos el arreglo con forEach y creamos una tarjeta por cada producto
     carrito.forEach(producto => {
 
         const tarjeta = document.createElement('article');
 
         tarjeta.className = 'productoCarrito';
 
+        // Calculamos el subtotal y convertimos el ID a numero
         const subtotal = producto.precio * producto.cantidad;
         const id = Number(producto.id_producto);
 
+        // Generamos el HTML dinamicamente usando comillas invertidas y ${}
+        // Los atributos data-id y data-accion permiten identificar cada boton
+        // Usamos ternarios para deshabilitar los botones segun la cantidad
         tarjeta.innerHTML = `
 
             <!-- Imagen del producto -->
@@ -96,15 +102,16 @@ function renderizarCarrito() {
             </div>
         `;
 
-        // Verificamos que la imagen cargue correctamente
+        // querySelector busca la imagen dentro de la tarjeta
         verificarImagen(tarjeta.querySelector('img'));
 
+        // Agregamos la tarjeta al contenedor del carrito
         listaCarrito.appendChild(tarjeta);
     });
 
     actualizarResumen(carrito);
 
-    // Deshabilitamos las acciones si no hay productos
+    // Ocultamos el boton vaciar y deshabilitamos la compra si no hay productos
     botonVaciar.hidden = carrito.length === 0;
     botonFinalizar.disabled = carrito.length === 0;
 }
@@ -112,15 +119,19 @@ function renderizarCarrito() {
 // Calculamos las unidades y el precio total
 function actualizarResumen(carrito) {
 
+    // reduce acumula las cantidades de todos los productos
+    // El 0 es el valor inicial del acumulador
     const unidades = carrito.reduce(
         (suma, producto) => suma + producto.cantidad, 0
     );
 
+    // Multiplicamos el precio por la cantidad y acumulamos los subtotales
     const total = carrito.reduce(
         (suma, producto) =>
             suma + producto.precio * producto.cantidad, 0
     );
 
+    // Actualizamos el texto visible del resumen
     document.getElementById('totalUnidades').textContent = unidades;
 
     document.getElementById('subtotalCarrito').textContent =
@@ -135,41 +146,49 @@ function cambiarCantidad(id, cambio) {
 
     const carrito = obtenerCarrito();
 
+    // find busca el primer producto que coincide con el ID
     const producto = carrito.find(item =>
         item.id_producto === id
     );
 
+    // Si no encontramos el producto terminamos la funcion
     if (!producto) {
         return;
     }
 
+    // El cambio puede ser 1 para aumentar o -1 para disminuir
     const nuevaCantidad = producto.cantidad + cambio;
 
-    // Validamos que la cantidad este dentro del stock
+    // Validamos que la cantidad no sea menor a 1 ni supere el stock
     if (nuevaCantidad < 1 || nuevaCantidad > producto.stock) {
         return;
     }
 
     producto.cantidad = nuevaCantidad;
 
+    // Guardamos el carrito actualizado en localStorage
     guardarCarrito(carrito);
 
+    // Volvemos a mostrar los productos con las nuevas cantidades
     renderizarCarrito();
 }
 
-// Detectamos las acciones de cada producto
+// Detectamos las acciones de cada producto desde el contenedor
 listaCarrito.addEventListener('click', event => {
 
+    // event.target indica donde se hizo clic
+    // closest busca el boton mas cercano que tenga el atributo data-accion
     const boton = event.target.closest('button[data-accion]');
 
     if (!boton) {
         return;
     }
 
+    // dataset permite obtener los atributos data-id y data-accion del HTML
     const id = Number(boton.dataset.id);
     const accion = boton.dataset.accion;
 
-    // Ejecutamos la accion seleccionada
+    // Switch ejecuta el caso correspondiente a la accion seleccionada
     switch (accion) {
 
         case 'aumentar':
@@ -187,9 +206,10 @@ listaCarrito.addEventListener('click', event => {
     }
 });
 
-// Eliminamos todos los productos del carrito
+// Escuchamos el clic del boton para eliminar todos los productos
 botonVaciar.addEventListener('click', () => {
 
+    // confirm devuelve true si el usuario acepta y false si cancela
     if (confirm('¿Deseas vaciar el carrito?')) {
 
         vaciarCarrito();
@@ -200,30 +220,34 @@ botonVaciar.addEventListener('click', () => {
 
 // Mostramos el carrito al entrar a la pagina
 renderizarCarrito();
+
 // Detectamos cuando el cliente desea finalizar la compra
+// Usamos async porque vamos a realizar peticiones al backend
 botonFinalizar.addEventListener('click', async () => {
 
     const carrito = obtenerCarrito();
 
-    // Verificamos que haya productos
+    // Verificamos que haya productos antes de continuar
     if (carrito.length === 0) {
         return;
     }
 
+    // Limpiamos los mensajes y estilos anteriores
     mensajeCarrito.textContent = '';
     mensajeCarrito.className = '';
 
-    // Evitamos realizar varias compras al mismo tiempo
+    // Deshabilitamos el boton para evitar compras repetidas
     botonFinalizar.disabled = true;
 
     try {
 
-        // Consultamos si hay una sesion activa
+        // Consultamos si hay una sesion activa y esperamos la respuesta
         const sesion = await peticionAPI('auth.php');
 
         // Enviamos al login si no ha iniciado sesion
         if (!sesion.autenticado) {
 
+            // El parametro origen permite regresar al carrito despues del login
             window.location.href = 'login.html?origen=carrito';
 
             return;
@@ -232,6 +256,7 @@ botonFinalizar.addEventListener('click', async () => {
         // Solo los clientes pueden realizar compras
         if (sesion.usuario.rol !== 'cliente') {
 
+            // Lanzamos una excepcion que sera manejada en el catch
             throw new Error(
                 'Debes iniciar sesión como cliente para realizar una compra'
             );
@@ -242,7 +267,8 @@ botonFinalizar.addEventListener('click', async () => {
             return;
         }
 
-        // Preparamos los productos que enviaremos al backend
+        // map crea un nuevo arreglo con el ID y la cantidad de cada producto
+        // No enviamos los precios porque el backend los consulta en la base de datos
         const datos = {
             productos: carrito.map(producto => ({
                 id_producto: producto.id_producto,
@@ -252,27 +278,32 @@ botonFinalizar.addEventListener('click', async () => {
 
         mensajeCarrito.textContent = 'Procesando compra...';
 
-        // Registramos el pedido mediante la API
+        // Usamos POST porque vamos a registrar un nuevo pedido
         const respuesta = await peticionAPI('pedidos.php', {
             method: 'POST',
+
+            // Indicamos que los datos enviados estan en formato JSON
             headers: {
                 'Content-Type': 'application/json'
             },
+
+            // stringify convierte el objeto de JavaScript a JSON
             body: JSON.stringify(datos)
         });
 
-        // Vaciamos el carrito si la compra fue exitosa
+        // Vaciamos el carrito solo si la peticion fue exitosa
         vaciarCarrito();
 
         renderizarCarrito();
 
-        // Mostramos la confirmacion del pedido
+        // Mostramos la confirmacion con el ID del pedido recibido del backend
         mensajeCarrito.textContent =
             '¡Gracias por tu compra! Pedido #' + respuesta.id_pedido +
             ' registrado correctamente.';
 
         mensajeCarrito.className = 'mensajeExito';
 
+        // Desplazamos la pagina hacia arriba de forma suave
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
@@ -280,12 +311,14 @@ botonFinalizar.addEventListener('click', async () => {
 
     } catch (error) {
 
-        // Conservamos el carrito si ocurre un error
+        // Mostramos el mensaje de error sin vaciar el carrito
         mensajeCarrito.textContent = error.message;
         mensajeCarrito.className = 'mensajeError';
 
     } finally {
 
+        // finally se ejecuta independientemente de si ocurre un error
+        // Habilitamos nuevamente el boton si todavia hay productos
         botonFinalizar.disabled = obtenerCarrito().length === 0;
     }
 });
